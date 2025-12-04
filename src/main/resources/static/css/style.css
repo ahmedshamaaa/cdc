@@ -1,0 +1,170 @@
+/* style.css - clean minimal admin styles */
+
+:root{
+    --bg: #fafafa;
+    --card: #ffffff;
+    --muted: #666;
+    --accent: #1f6feb;
+    --accent-2: #0b62d6;
+    --border: #e6e6e6;
+    --shadow: 0 6px 18px rgba(18, 38, 63, 0.06);
+    --radius: 8px;
+    --max-width: 1100px;
+    --pad: 18px;
+    --mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* page */
+html,body{
+    height:100%;
+    margin:0;
+    font-family: var(--mono);
+    background: linear-gradient(180deg,#fbfdff,#f6f9ff);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+    max-width: var(--max-width);
+    margin: 28px auto;
+    padding: 18px;
+}
+
+/* header */
+h1{
+    margin: 0 0 12px 0;
+    font-size: 34px;
+    letter-spacing:-0.6px;
+    color: #0b2e66;
+}
+h2{ font-size:20px; margin:18px 0 8px; color:#0b2e66; }
+h3{ font-size:16px; margin:12px 0 8px; color:#222; }
+
+/* card like sections */
+.section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+}
+
+/* grid layout for main content (exchanges / stocks) */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* lists */
+.list-item{
+    padding:10px;
+    border-radius:6px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid rgba(0,0,0,0.04);
+    margin-bottom:8px;
+    background:linear-gradient(180deg,#fff,#fbfdff);
+}
+.item-left{
+    display:flex;
+    flex-direction:column;
+}
+.item-title{ font-weight:700; color:#102b57; }
+.item-sub{ font-size:13px; color:var(--muted); margin-top:4px; }
+
+/* small buttons */
+button{
+    background: #fff;
+    border:1px solid var(--border);
+    padding:6px 8px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+    transition: all .12s ease;
+}
+button:hover{ transform: translateY(-1px); box-shadow: 0 6px 14px rgba(11,98,214,0.06); }
+button.primary{
+    background: linear-gradient(180deg,var(--accent),var(--accent-2));
+    color: #fff; border: none;
+}
+
+/* inline controls group */
+.controls{ display:flex; gap:8px; align-items:center; margin-top:8px; }
+
+/* make inputs grow to fill available space but keep a sensible min width */
+.form-row input,
+.select,
+input[type="text"],
+input[type="number"]{
+    box-sizing: border-box;
+    flex: 1;             /* allows input to grow inside .form-row (needs .form-row display:flex) */
+    min-width: 80px;    /* حد أدنى، غيّره لو تحب */
+    max-width: 100%;     /* لا يتعدى الحاوية */
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 14px;
+
+    /* important: allow horizontal scrolling when text is longer than input */
+    white-space: nowrap;
+    overflow-x: auto;
+    text-overflow: clip;
+}
+
+/* show a subtle scrollbar on overflow when focused (optional) */
+.form-row input:focus {
+    outline: none;
+}
+
+/* ensure the .form-row uses flex so flex:1 works */
+.form-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:8px;
+    align-items:center;
+}
+
+/* If you want a visible small scrollbar styling (optional) */
+.form-row input::-webkit-scrollbar{ height:6px; }
+.form-row input::-webkit-scrollbar-thumb{ border-radius:6px; background: rgba(0,0,0,0.08); }
+
+
+/* simple responsive */
+@media (max-width: 920px){
+    .grid{ grid-template-columns: 1fr; }
+    .container{ padding:12px; }
+}
+
+/* small helpers */
+.muted{ color:var(--muted); font-size:13px; }
+.hr{ height:1px; background:var(--border); margin:14px 0; border-radius:2px; }
+
+/* top-right message / toast */
+#message {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    background: #0b62d6;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(11,98,214,0.12);
+    display: none;
+    z-index: 9999;
+}
+#message.show{ display:block; }
+
+/* compact table-like display for stocks inside exchange */
+.stocks-list{ margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+.stock-chip{
+    display:flex; gap:10px; align-items:center;
+    padding:6px 8px; border-radius:6px; background:#fbfdff; border:1px solid rgba(0,0,0,0.03);
+    font-size:14px;
+}

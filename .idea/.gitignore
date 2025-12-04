@@ -1,0 +1,35 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/maven-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+
+### Temp ###
+*.tmp
+*.swp
+*.swo
+
+### Spring Boot ###
+# Exclude local env files
+*.env
+
+# H2 database files (لو بتستخدم file mode)
+*.mv.db
+*.h2.db
+
+### Java ###
+*.class
